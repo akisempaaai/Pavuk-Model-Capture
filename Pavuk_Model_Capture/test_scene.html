@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Meshy2GLB Test Scene</title></head><body>
+<h1>Тест совместимости Meshy2GLB</h1><p>Это локальная тестовая страница с открытой сценой.</p><canvas width="32" height="32"></canvas>
+<script>
+(() => {
+  const values = new Float32Array([0,0,0, 1,0,0, 0,1,0]);
+  const pos={count:3, getX:i=>values[3*i], getY:i=>values[3*i+1],getZ:i=>values[3*i+2]};
+  const matrix={elements:[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]};
+  const mesh={isMesh:true,isObject3D:true,visible:true,name:'Triangle Demo',geometry:{attributes:{position:pos}, groups:[],drawRange:{start:0,count:3}}, matrixWorld:matrix, children:[]};
+  const hidden={isMesh:true,isObject3D:true,visible:false,name:'Hidden Demo',geometry:mesh.geometry,matrixWorld:matrix,children:[]};
+  const scene={isScene:true,isObject3D:true,visible:true,children:[mesh,hidden], updateWorldMatrix:()=>{}};
+  window[Symbol.for('meshy2glb.scene')]=scene;
+  window.__test_scene__=scene;
+})();
+</script>
+</body></html>

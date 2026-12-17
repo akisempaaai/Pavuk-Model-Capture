@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Pavuk Model Capture",
+  "version": "1.3.0",
+  "description": "Pavuk Model Capture: multilingual interface (UK/RU/EN/PL/DE/ES); authorized Meshy/Tripo scene export and separate Hi3D accessible file discovery.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pavuk Model Capture",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hi3d.ai/*",
+        "https://*.hi3d.ai/*"
+      ],
+      "js": [
+        "hi3d-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pavuk Model Capture</title><link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div id="spiderMascot" class="mascot" role="img" data-i18n-aria="mascotIdle" aria-label="Милий фіолетовий павучок">
+      <div class="mascot-layer mascot-idle"><img src="spider.png" alt=""></div>
+      <div class="mascot-layer mascot-angry" aria-hidden="true">
+        <img src="spider.png" alt="">
+        <svg class="mascot-expression" viewBox="0 0 1254 1254" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path d="M 588 672 Q 622 731 666 670 Q 623 699 588 672 Z" fill="#430016" stroke="#ff6b83" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M 604 693 L 617 700 L 623 688 Z M 642 697 L 654 686 L 651 705 Z" fill="#fff1ee"/>
+          <path d="M 415 541 L 516 556 M 838 541 L 738 556" fill="none" stroke="#6b0027" stroke-width="22" stroke-linecap="round" opacity=".84"/>
+        </svg>
+      </div>
+    </div>
+    <div class="head-info"><h1>Pavuk Model Capture</h1>
+      <div class="head-bottom"><div class="sub">Opera / Chrome v1.3.0 · Pavuk Hub</div>
+      <label class="lang-control" for="language" aria-label="Language"><span aria-hidden="true">🌐</span><select id="language" data-i18n-aria="langLabel" aria-label="Мова інтерфейсу">
+        <option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option>
+        <option value="pl">Polski</option><option value="de">Deutsch</option><option value="es">Español</option>
+      </select></label></div></div>
+  </header>
+  <p class="notice" data-i18n-html="notice"></p>
+  <button id="scan" class="primary" data-i18n="scan">⌕ Сканировать открытую вкладку</button>
+  <div id="toolbar" class="toolbar" hidden>
+    <span id="count">0 мешей</span><div><button id="selectAll" class="small" data-i18n="selectAll">Выбрать все</button><button id="clear" class="small" data-i18n="clear">Снять</button></div>
+  </div>
+  <div id="choices" class="choices" data-i18n-aria="foundMeshes" aria-label="Найденные меши"></div>
+  <section id="hi3dPanel" class="hi3d-panel" hidden>
+    <h2 data-i18n="hiTitle">Hi3D · обнаруженные файлы модели</h2>
+    <p data-i18n="hiDescription">Для своих проектов и общедоступных моделей с разрешённым скачиванием. Сканер показывает только файлы, которые страница действительно запросила.</p>
+    <label for="hi3dFile" data-i18n="hiAddresses">Найденные адреса файлов</label>
+    <select id="hi3dFile" data-i18n-aria="hiFileAria" aria-label="Обнаруженный файл Hi3D"></select>
+    <button id="hi3dSave" class="primary" data-i18n="hiSave" disabled>↓ Скачать исходный файл</button>
+    <small id="hi3dHint" data-i18n="hiEmpty">Если список пуст: обнови страницу с открытой моделью и отсканируй снова.</small>
+  </section>
+  <label class="format" for="format"><span data-i18n="format">Формат файла</span>
+    <select id="format" data-i18n-aria="formatAria" aria-label="Формат экспорта">
+      <option value="glb" data-i18n="glbOption">GLB — модель с цветом и текстурами</option>
+      <option value="stl" data-i18n="stlOption">STL — геометрия для печати</option>
+      <option value="obj" data-i18n="objOption">OBJ + MTL + PNG (ZIP)</option>
+    </select></label>
+  <label class="option" for="textures"><input type="checkbox" id="textures" checked><span><span data-i18n="textures">Сохранять текстуры и материалы</span><small id="textureHint" data-i18n="textureAvailable">PNG и материалы, если доступны в сцене</small></span></label>
+  <button id="export" class="primary" disabled>↓ Скачать GLB</button>
+  <button id="selftest" class="small selftest" data-i18n="selftest" data-i18n-title="selftestTitle" title="Создать и скачать тестовый GLB с PNG-текстурой">✳ Проверить выбранный формат</button>
+  <p id="status" role="status" aria-live="polite" data-i18n="ready">Откройте страницу со своей моделью и нажмите «Сканировать».</p>
+  <details><summary data-i18n="helpTitle">Почему нет текстуры или модели?</summary><p data-i18n="helpText"></p></details>
+  <footer><a href="https://amal-david.github.io/meshy2glb/" target="_blank" rel="noopener noreferrer" data-i18n="converter">Конвертер GLB → 3MF</a><span>·</span><a href="https://github.com/Amal-David/meshy2glb" target="_blank" rel="noopener noreferrer" data-i18n="source">Исходный проект</a></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

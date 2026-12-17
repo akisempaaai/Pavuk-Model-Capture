@@ -1,0 +1,37 @@
+*{box-sizing:border-box}body{margin:0;padding:17px;width:385px;background:#12141f;color:#f2f2ff;font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}header{display:flex;align-items:center;gap:11px;margin-bottom:10px}.symbol{color:#c2a0ff;font-size:28px;background:#28203e;padding:2px 12px;border-radius:12px}h1{font-size:20px;line-height:1.2;margin:0}.sub{font-size:11px;color:#a9a9c8;margin-top:2px}.notice{padding:10px 12px;border-left:3px solid #8463d4;background:#1e2030;border-radius:5px;color:#bfbfd5;margin:12px 0}button{font:inherit;cursor:pointer}button.primary{background:#9f80ee;color:#1a132c;border:0;border-radius:9px;padding:11px;width:100%;font-weight:750;margin-top:8px}button.primary:hover{background:#b39af2}button:disabled{opacity:.4;cursor:not-allowed}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#d8c9ff;margin:16px 0 6px}.toolbar>div{display:flex;gap:5px}.small{border:1px solid #514267;color:#d9ccff;background:#252336;border-radius:6px;padding:3px 7px}.choices{max-height:235px;overflow-y:auto;margin:8px 0}.choices label{display:flex;align-items:center;gap:10px;padding:8px;background:#202232;border-bottom:1px solid #333347;cursor:pointer}.choices label:first-child{border-radius:8px 8px 0 0}.choices label:last-child{border-radius:0 0 8px 8px}.choices input{accent-color:#a88bff;flex:none}.choices span{overflow-wrap:anywhere}.meta{color:#9b9ab3;display:block;font-size:11px}#status{margin:10px 1px;color:#a9c7de;white-space:pre-wrap;font-size:12px;line-height:1.5}details{margin:12px 0;color:#aca9cb}summary{cursor:pointer}details p{margin:6px 0 0}footer{padding-top:10px;display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid #303043;margin-top:12px;font-size:12px}a{color:#bca5ff}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:2px}
+.option{display:flex;gap:9px;background:#212335;color:#d8d9f0;padding:11px;border-radius:9px;align-items:flex-start;margin-top:8px;cursor:pointer}.option input{accent-color:#a88bff;margin-top:4px}.option small{font-size:11px;display:block;color:#aaa7c0;line-height:1.35}.choices .has-texture{color:#b4ffd2}.choices .has-uv-no-texture{color:#efcc98}#status{max-height:220px;overflow-y:auto;overflow-wrap:anywhere}
+
+.selftest{display:block;margin:10px auto 4px;padding:6px 10px}.selftest:hover{background:#35304f}
+.toolbar[hidden]{display:none!important}
+
+.format{display:flex;flex-direction:column;gap:5px;margin:12px 0 4px;font-weight:600;color:#d2c3ed}.format select{font:inherit;background:#252336;color:#f3edff;border:1px solid #685588;border-radius:8px;padding:10px;max-width:100%}.format select:focus-visible{outline:2px solid #bb9af8}select:disabled{opacity:.5}
+
+.hi3d-panel{margin:12px 0;padding:11px;border:1px solid #5c4c89;border-radius:10px;background:#1b1c2d}
+.hi3d-panel[hidden]{display:none!important}.hi3d-panel h2{font-size:14px;margin:0 0 3px;color:#d8c3ff}
+.hi3d-panel p{font-size:11px;color:#bbb5d1;margin:4px 0 10px}.hi3d-panel label{display:block;font-size:12px;margin-bottom:5px}
+.hi3d-panel select{width:100%;padding:8px;background:#22243b;color:white;border:1px solid #7564a4;border-radius:6px}
+.hi3d-panel small{display:block;color:#aaa6c5;font-size:11px;overflow-wrap:anywhere;margin-top:8px}
+
+
+/* v1.2.0 visual-only mascot: same spider silhouette, two expressions. */
+header { min-height:72px; }
+.mascot { position:relative; flex:0 0 72px; width:72px; height:72px; isolation:isolate; }
+.mascot-layer { position:absolute; inset:0; width:100%; height:100%; transition:opacity .22s ease,transform .22s ease; pointer-events:none; }
+.mascot-layer img { display:block; width:100%; height:100%; object-fit:contain; }
+.mascot-idle { opacity:1; }
+.mascot-angry { opacity:0; transform:scale(.92); }
+.mascot-angry img { filter:hue-rotate(94deg) saturate(1.65) brightness(1.08); }
+.mascot-expression { position:absolute; width:100%; height:100%; inset:0; overflow:visible; }
+.mascot.downloading .mascot-idle { opacity:0; transform:scale(.92); }
+.mascot.downloading .mascot-angry { opacity:1; transform:scale(1.04); animation:spider-mischief 1.1s ease-in-out infinite alternate; }
+.mascot.downloading { filter:drop-shadow(0 0 5px rgba(255,54,108,.43)); }
+@keyframes spider-mischief { from { transform:translateY(0) scale(1.01); } to { transform:translateY(-2px) scale(1.05); } }
+@media(prefers-reduced-motion:reduce){.mascot-layer{transition:none!important;animation:none!important}}
+
+/* v1.3.0: compact user-selectable language, no changes to other controls. */
+.head-info{min-width:0;flex:1}.head-info h1{font-size:19px;white-space:nowrap;letter-spacing:-.35px}
+.head-bottom{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:4px}
+.head-bottom .sub{font-size:10px;line-height:1.25;margin:0;white-space:nowrap;letter-spacing:-.2px}
+.lang-control{display:flex;align-items:center;gap:2px;color:#d6c2ff;white-space:nowrap}
+.lang-control select{appearance:auto;background:#242039;color:#e5d3ff;border:1px solid #5d4a82;border-radius:5px;padding:2px 0;font:11px system-ui;max-width:93px;cursor:pointer}
+.lang-control select:focus-visible{outline:2px solid #d7c2ff;outline-offset:2px}
